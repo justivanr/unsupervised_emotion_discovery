@@ -19,7 +19,7 @@ api.authenticate()
 
 
 ROOT_DIR = Path(__file__).parent.parent.resolve()
-DATA_DIR = ROOT_DIR / "data" / "AOUT"
+DATA_DIR = ROOT_DIR / "data"
 MODEL_DIR = ROOT_DIR / "model"
 EMOVONALMENTE_DIR = DATA_DIR / "emovonalmente"
 
