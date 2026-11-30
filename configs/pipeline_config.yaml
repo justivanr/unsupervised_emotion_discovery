@@ -1,0 +1,30 @@
+pipeline:
+  # Input configuration
+  input_files:
+    - "data/audio1.wav"
+    - "data/video1.mp4"
+    # Add more audio/video files as needed
+
+  output_dir: "results/complete_pipeline" # Main output directory for all results
+
+  # Pipeline steps to execute (set to false to skip steps)
+  run_segmentation: true # Audio segmentation with WhisperX
+  run_dataset_creation: true # Unified dataset creation
+  run_training: false # Model training (only if model doesn't exist)
+  run_clustering: true # Clustering analysis with hyperparameter optimization
+  run_llm_analysis: true # LLM-based emotion analysis and evaluation
+
+  # Model configuration
+  model_path: "models/wav2vec2-it-emovonalmente-emotion" # Path to existing model (if available)
+
+  # Step-specific configuration files
+  segmentation_config: null # Optional: WhisperX specific config
+  dataset_config: null # Optional: Dataset creation config
+  training_config: "train_config.yaml" # Required if run_training: true
+  clustering_config: "clustering_config.yaml" # Required if run_clustering: true
+  llm_analysis_config: "llm_analysis_config.yaml" # Required if run_llm_analysis: true
+
+  # Advanced options
+  force_recreate: false # Force recreation of existing outputs
+  cleanup_intermediate: false # Remove intermediate files after completion
+  parallel_processing: true # Use parallel processing where possible

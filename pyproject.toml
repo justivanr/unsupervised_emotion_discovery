@@ -1,0 +1,53 @@
+[project]
+name = "unsupervised_emotion_discovery"
+version = "0.1.0"
+description = "An unsupervised approach to discover emotions in long audio recordings using Wav2Vec2, LLMs and MLLMs, and clustering techniques."
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=4.0.0",
+    "evaluate>=0.4.5",
+    "jiwer>=4.0.0",
+    "matplotlib>=3.10.5",
+    "nltk>=3.9.1",
+    "numba>=0.57.0",
+    "numpy>=1.22,<2.1",
+    "pandas==2.2.3",
+    "plotly>=6.2.0",
+    "pydub>=0.25.1",
+    "python-dotenv>=1.1.1",
+    "scikit-learn>=1.7.1",
+    "seaborn>=0.13.2",
+    "sentence-transformers>=5.0.0",
+    "soundfile>=0.13.1",
+    "torch==2.8.0",
+    "torchaudio==2.8.0",
+    "tqdm>=4.67.1",
+    "transformers==5.14.1",
+    "whisperx>=3.4.2",
+    "pyyaml>=6.0.0",
+    "audiomentations>=0.30.0",
+    "librosa>=0.10.0",
+    "umap-learn>=0.5.0",
+    "seaborn>=0.11.0",
+    "yellowbrick>=1.5.0",
+    "praat-parselmouth>=0.4.6",
+    "bertopic>=0.17.3",
+    "openai>=2.46.0",
+    "qwen-omni-utils[decord]>=0.0.9",
+    "torchvision==0.23.0",
+    "ctranslate2==4.5.0",
+    "huggingface-hub==1.24.0",
+    "accelerate>=1.14.0",
+    "kaggle>=2.2.4",
+    "kagglehub>=1.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "flake8>=7.3.0",
+    "ipykernel>=6.30.1",
+    "isort>=6.0.1",
+    "jupyter>=1.1.1",
+    "pytest>=8.4.1",
+]

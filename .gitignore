@@ -1,0 +1,36 @@
+# Python-generated files
+dist/
+build/
+wheels/
+*.py[oc]
+*.egg-info/
+__pycache__/
+
+# Virtual environments
+.env
+.env.*
+.venv/
+
+# Logs, temporary files, and OS artifacts
+*.log
+.DS_Store
+.ipynb_checkpoints/
+
+# Data and analysis outputs
+data/out/temp
+data/out/*.csv
+data/audio/*.mp3
+data/audio/*.mp4
+data/audio/*.wav
+data/audio/*.flac
+data/audio/*.m4a
+data/analysis/*.md
+
+# Model and data
+model/*
+!model/.gitkeep
+data/emovonalmente/*
+
+# Retain gitkeep files
+!.gitkeep
+!**/.gitkeep

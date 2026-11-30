@@ -1,0 +1,105 @@
+data:
+  dataset_choice: "both" # Options: "emovo", "emozionalmente", "both"
+  use_augmentation: true
+  augmentation_type: "All" # Options: "All", "Gaussian", "Pitch", "Gain", "Time Shift", "Time Stretch", "Polarity Inversion"
+  augmentation_mode: "pre_generated" # Options: "pre_generated", "on_the_fly"
+  force_recreate_augmented: false
+
+model:
+  model_name: "jonatasgrosman/wav2vec2-large-xlsr-53-italian"
+
+audio:
+  sampling_rate: 16000
+  max_length: 64000
+
+training:
+  batch_size: 8
+  learning_rate: 2.0e-5
+  num_epochs: 10
+  warmup_ratio: 0.1
+  weight_decay: 0.001
+  gradient_accumulation_steps: 2
+  lr_scheduler_type: "cosine"
+
+# Early stopping
+early_stopping:
+  use_early_stopping: false
+  early_stopping_patience: 3
+  metric_for_best_model: "f1_macro"
+
+# Data splitting
+data_split:
+  test_size: 0.2
+  val_size: 0.1
+
+# Reproducibility
+reproducibility:
+  seed: 42
+
+# Emotion mapping
+emotion_mapping:
+  angry: "anger"
+  fearful: "fear"
+  surprised: "surprise"
+  sad: "sadness"
+  neutral: "neutrality"
+  happy: "happiness"
+  disgusted: "disgust"
+
+experiments:
+  # Baseline experiments
+  emovo_as_is:
+    dataset_choice: "emovo"
+    use_augmentation: false
+    augmentation_type: null
+    augmentation_mode: "pre_generated"
+
+  emozionalmente_as_is:
+    dataset_choice: "emozionalmente"
+    use_augmentation: false
+    augmentation_type: null
+    augmentation_mode: "pre_generated"
+
+  both_as_is:
+    dataset_choice: "both"
+    use_augmentation: false
+    augmentation_type: null
+    augmentation_mode: "pre_generated"
+
+  # Full augmentation experiments
+  emovo_full_aug:
+    dataset_choice: "emovo"
+    use_augmentation: true
+    augmentation_type: "All"
+    augmentation_mode: "pre_generated"
+
+  emozionalmente_full_aug:
+    dataset_choice: "emozionalmente"
+    use_augmentation: true
+    augmentation_type: "All"
+    augmentation_mode: "pre_generated"
+
+  both_full_aug:
+    dataset_choice: "both"
+    use_augmentation: true
+    augmentation_type: "All"
+    augmentation_mode: "pre_generated"
+
+  # Ablation experiments
+  both_gaussian:
+    dataset_choice: "both"
+    use_augmentation: true
+    augmentation_type: "Gaussian"
+    augmentation_mode: "pre_generated"
+
+  both_pitch:
+    dataset_choice: "both"
+    use_augmentation: true
+    augmentation_type: "Pitch"
+    augmentation_mode: "pre_generated"
+
+  both_gain:
+    dataset_choice: "both"
+    use_augmentation: true
+    augmentation_type: "Gain"
+    augmentation_mode: "pre_generated"
